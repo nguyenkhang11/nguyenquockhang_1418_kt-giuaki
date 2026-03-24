@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+            background: #f7f7f7;
+        }
+        h1 {
+            margin-bottom: 18px;
+        }
+        .top-links {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .top-links a {
+            text-decoration: none;
+            background: #1e88e5;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .doctor-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .doctor-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .label {
+            font-weight: bold;
+        }
+        .pagination {
+            margin-top: 20px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pagination a, .pagination span {
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #ffffff;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+        .pagination .active {
+            background: #1e88e5;
+            color: #fff;
+            border-color: #1e88e5;
+        }
+        .empty-text {
+            color: #666;
+            margin-top: 20px;
+        }
+        .search-box {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 8px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .search-box button {
+            border: none;
+            background: #1e88e5;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .book-link {
+            display: inline-block;
+            margin-top: 8px;
+            text-decoration: none;
+            background: #43a047;
+            color: #fff;
+            padding: 7px 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<h1>Danh sach bac si</h1>
+<div class="top-links">
+    <a th:href="@{/admin/doctors}">CRUD Bac Si (ADMIN)</a>
+    <a th:href="@{/register}">Dang ky benh nhan</a>
+    <a th:href="@{/courses}">Courses</a>
+    <a th:if="${isPatient}" th:href="@{/my-appointments}">My Appointments</a>
+    <a th:if="${!isPatient}" th:href="@{/login}">Login</a>
+    <form th:if="${isAuthenticated}" th:action="@{/logout}" method="post">
+        <button type="submit" style="border:none;background:#e53935;color:#fff;padding:8px 12px;border-radius:6px;cursor:pointer;">Logout</button>
+    </form>
+</div>
+
+<form class="search-box" th:action="@{/home}" method="get">
+    <input type="text" name="keyword" placeholder="Tim theo ten bac si..." th:value="${keyword}">
+    <button type="submit">Tim kiem</button>
+</form>
+
+<div th:if="${doctorPage.hasContent()}" class="doctor-grid">
+    <div class="doctor-card" th:each="doctor : ${doctorPage.content}">
+        <img th:src="${doctor.image}" alt="Doctor image">
+        <p><span class="label">Ten bac si:</span> <span th:text="${doctor.name}"></span></p>
+        <p><span class="label">Chuyen khoa:</span> <span th:text="${doctor.specialty}"></span></p>
+        <p><span class="label">Khoa:</span> <span th:text="${doctor.department.name}"></span></p>
+        <a class="book-link" th:href="@{/enroll/new(doctorId=${doctor.id})}">Dat lich</a>
+    </div>
+</div>
+
+<p th:if="${!doctorPage.hasContent()}" class="empty-text">Chua co bac si trong he thong.</p>
+
+<div class="pagination" th:if="${doctorPage.totalPages > 1}">
+    <a th:if="${!doctorPage.first}" th:href="@{/home(page=${currentPage - 1}, keyword=${keyword})}">Previous</a>
+
+    <span th:each="pageNumber : ${#numbers.sequence(0, doctorPage.totalPages - 1)}"
+          th:classappend="${pageNumber == currentPage} ? 'active' : ''">
+        <a th:if="${pageNumber != currentPage}" th:href="@{/home(page=${pageNumber}, keyword=${keyword})}" th:text="${pageNumber + 1}"></a>
+        <span th:if="${pageNumber == currentPage}" th:text="${pageNumber + 1}"></span>
+    </span>
+
+    <a th:if="${!doctorPage.last}" th:href="@{/home(page=${currentPage + 1}, keyword=${keyword})}">Next</a>
+</div>
+</body>
+</html>

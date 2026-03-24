@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Doctor Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f7f7f7; }
+        h1 { margin-bottom: 16px; }
+        .actions { margin-bottom: 16px; display: flex; gap: 10px; }
+        .btn, button { text-decoration: none; border: none; cursor: pointer; padding: 8px 12px; border-radius: 6px; }
+        .btn-create { background: #1e88e5; color: #fff; }
+        .btn-home { background: #6c757d; color: #fff; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+        th { background: #f0f0f0; }
+        img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; }
+        .row-actions { display: flex; gap: 8px; }
+        .btn-edit { background: #f9a825; color: #fff; }
+        .btn-delete { background: #e53935; color: #fff; }
+        .message { background: #e8f5e9; color: #2e7d32; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+<h1>Quan ly bac si (ADMIN)</h1>
+
+<div th:if="${successMessage}" class="message" th:text="${successMessage}"></div>
+
+<div class="actions">
+    <a class="btn btn-create" th:href="@{/admin/doctors/create}">Create Doctor</a>
+    <a class="btn btn-home" th:href="@{/home}">Back to Home</a>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Specialty</th>
+        <th>Department</th>
+        <th>Image</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.id}"></td>
+        <td th:text="${doctor.name}"></td>
+        <td th:text="${doctor.specialty}"></td>
+        <td th:text="${doctor.department != null ? doctor.department.name : ''}"></td>
+        <td>
+            <img th:if="${doctor.image}" th:src="${doctor.image}" alt="doctor image">
+        </td>
+        <td>
+            <div class="row-actions">
+                <a class="btn btn-edit" th:href="@{/admin/doctors/edit/{id}(id=${doctor.id})}">Update</a>
+                <form th:action="@{/admin/doctors/delete/{id}(id=${doctor.id})}" method="post">
+                    <button class="btn-delete" type="submit"
+                            onclick="return confirm('Ban chac chan muon xoa bac si nay?');">Delete
+                    </button>
+                </form>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

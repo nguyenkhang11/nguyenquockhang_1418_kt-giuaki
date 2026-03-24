@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Doctor Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f7f7f7; }
+        .card { max-width: 700px; background: #fff; border-radius: 8px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        h1 { margin-top: 0; }
+        .field { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        input, select { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #ccc; border-radius: 6px; }
+        .actions { margin-top: 16px; display: flex; gap: 10px; }
+        .btn { text-decoration: none; border: none; cursor: pointer; padding: 9px 14px; border-radius: 6px; }
+        .btn-save { background: #1e88e5; color: #fff; }
+        .btn-back { background: #6c757d; color: #fff; }
+        .error { background: #ffebee; color: #c62828; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1 th:text="${mode == 'create' ? 'Create Doctor' : 'Update Doctor'}"></h1>
+
+    <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+
+    <form th:action="${mode == 'create'} ? @{/admin/doctors/create} : @{/admin/doctors/edit/{id}(id=${doctor.id})}"
+          method="post" th:object="${doctor}">
+        <div class="field">
+            <label for="name">Name</label>
+            <input id="name" type="text" th:field="*{name}" required>
+        </div>
+
+        <div class="field">
+            <label for="specialty">Specialty</label>
+            <input id="specialty" type="text" th:field="*{specialty}" required>
+        </div>
+
+        <div class="field">
+            <label for="image">Image URL</label>
+            <input id="image" type="text" th:field="*{image}" required>
+        </div>
+
+        <div class="field">
+            <label for="departmentId">Department</label>
+            <select id="departmentId" name="departmentId" required>
+                <option value="">-- Select Department --</option>
+                <option th:each="department : ${departments}"
+                        th:value="${department.id}"
+                        th:text="${department.name}"
+                        th:selected="${doctor.department != null && doctor.department.id == department.id}">
+                </option>
+            </select>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-save">Save</button>
+            <a class="btn btn-back" th:href="@{/admin/doctors}">Back</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

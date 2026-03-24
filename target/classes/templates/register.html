@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f7f7f7; }
+        .card { max-width: 500px; background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        h1 { margin-top: 0; }
+        .field { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        input { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #ccc; border-radius: 6px; }
+        .btn { border: none; cursor: pointer; padding: 10px 14px; border-radius: 6px; background: #1e88e5; color: #fff; }
+        .error { background: #ffebee; color: #c62828; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+        .success { background: #e8f5e9; color: #2e7d32; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+        .links { margin-top: 12px; display: flex; gap: 10px; }
+        a { text-decoration: none; color: #1e88e5; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Dang ky tai khoan benh nhan</h1>
+
+    <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+    <div th:if="${successMessage}" class="success" th:text="${successMessage}"></div>
+
+    <form method="post" th:action="@{/register}" th:object="${patient}">
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" type="text" th:field="*{username}" required>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" th:field="*{password}" required>
+        </div>
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" th:field="*{email}" required>
+        </div>
+        <button class="btn" type="submit">Dang ky</button>
+    </form>
+
+    <div class="links">
+        <a th:href="@{/home}">Trang chu</a>
+        <a th:href="@{/admin/doctors}">Quan ly bac si</a>
+    </div>
+</div>
+</body>
+</html>

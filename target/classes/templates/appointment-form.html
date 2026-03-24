@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dat lich kham</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f7f7f7; }
+        .card { max-width: 520px; background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .field { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        input { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #ccc; border-radius: 6px; }
+        button { border: none; cursor: pointer; padding: 10px 14px; border-radius: 6px; background: #1e88e5; color: #fff; }
+        .error { background: #ffebee; color: #c62828; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+        a { text-decoration: none; color: #1e88e5; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Dat lich kham</h1>
+    <p><strong>Bac si:</strong> <span th:text="${doctor.name}"></span></p>
+    <p><strong>Khoa:</strong> <span th:text="${doctor.department != null ? doctor.department.name : ''}"></span></p>
+
+    <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+
+    <form method="post" th:action="@{/enroll/new}">
+        <input type="hidden" name="doctorId" th:value="${doctor.id}">
+        <div class="field">
+            <label for="appointmentDate">Ngay kham</label>
+            <input id="appointmentDate" type="date" name="appointmentDate" th:min="${minDate}" required>
+        </div>
+        <button type="submit">Xac nhan dat lich</button>
+    </form>
+    <p style="margin-top:12px;"><a th:href="@{/home}">Back to Home</a></p>
+</div>
+</body>
+</html>

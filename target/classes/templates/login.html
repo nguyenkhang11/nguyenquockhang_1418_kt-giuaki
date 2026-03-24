@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f7f7f7; }
+        .card { max-width: 420px; background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .field { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        input { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #ccc; border-radius: 6px; }
+        button { border: none; cursor: pointer; padding: 10px 14px; border-radius: 6px; background: #1e88e5; color: #fff; }
+        .error { background: #ffebee; color: #c62828; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Dang nhap</h1>
+    <div th:if="${param.error}" class="error">Sai username hoac password.</div>
+    <div th:if="${param.logout}" class="error" style="background:#e8f5e9;color:#2e7d32;">Dang xuat thanh cong.</div>
+    <form method="post" th:action="@{/login}">
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+        </div>
+        <button type="submit">Login</button>
+    </form>
+</div>
+</body>
+</html>
